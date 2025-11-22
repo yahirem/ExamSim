@@ -12,6 +12,22 @@ document.addEventListener('DOMContentLoaded', function() {
     const btnVolverInicio = document.getElementById('btnVolverInicio');
     const btnVerHistorial = document.getElementById('btnVerHistorial');
     
+    // Elementos de paginación
+    const prevPage = document.getElementById('prevPage');
+    const nextPage = document.getElementById('nextPage');
+    const currentPage = document.getElementById('currentPage');
+    const totalPages = document.getElementById('totalPages');
+    const prevPageBottom = document.getElementById('prevPageBottom');
+    const nextPageBottom = document.getElementById('nextPageBottom');
+    const currentPageBottom = document.getElementById('currentPageBottom');
+    const totalPagesBottom = document.getElementById('totalPagesBottom');
+    
+    // Variables de paginación
+    const QUESTIONS_PER_PAGE = 20;
+    let currentPageIndex = 0;
+    let totalPagesCount = 1;
+    let paginatedQuestions = [];
+    
     // Variables
     let resultadoActual = null;
     
@@ -31,27 +47,41 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
         
+        // Preparar paginación
+        prepararPaginacion();
+        
         // Mostrar estadísticas
         mostrarEstadisticas();
         
-        // Mostrar revisión de preguntas
+        // Mostrar revisión de preguntas (primera página)
         mostrarRevisionPreguntas();
+        
+        // Actualizar controles de paginación
+        actualizarControlesPaginacion();
         
         // Guardar log simplificado
         guardarLogSimplificado();
         
-        // DEBUG: Verificar que el log se guardó
-        const logs = JSON.parse(localStorage.getItem('examSimLogs')) || [];
-        console.log('Logs en localStorage después del examen:', logs.length);
-        console.log('Último log:', logs[0]);
-        
-        console.log('Resultados cargados:', resultadoActual);
+        console.log('Resultados cargados correctamente con paginación');
     }
     
-    // Función para obtener el último resultado
-    function obtenerUltimoResultado() {
-        const historial = JSON.parse(localStorage.getItem('examSimHistorial')) || [];
-        return historial.length > 0 ? historial[0] : null;
+    // Función para preparar la paginación
+    function prepararPaginacion() {
+        if (!resultadoActual.preguntasUsadas || resultadoActual.preguntasUsadas.length === 0) {
+            paginatedQuestions = [];
+            totalPagesCount = 1;
+            return;
+        }
+        
+        // Dividir preguntas en páginas
+        const allQuestions = resultadoActual.preguntasUsadas;
+        paginatedQuestions = [];
+        
+        for (let i = 0; i < allQuestions.length; i += QUESTIONS_PER_PAGE) {
+            paginatedQuestions.push(allQuestions.slice(i, i + QUESTIONS_PER_PAGE));
+        }
+        
+        totalPagesCount = paginatedQuestions.length;
     }
     
     // Función para mostrar estadísticas
@@ -94,28 +124,31 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // Función para mostrar revisión de preguntas (CORREGIDA)
+    // Función para mostrar revisión de preguntas (PAGINADA)
     function mostrarRevisionPreguntas() {
         questionsContainer.innerHTML = '';
         
-        if (!resultadoActual.preguntasUsadas || resultadoActual.preguntasUsadas.length === 0) {
+        if (paginatedQuestions.length === 0) {
             questionsContainer.innerHTML = '<p class="no-data">No hay datos de preguntas disponibles</p>';
             return;
         }
         
-        // Para cada pregunta en el resultado
-        resultadoActual.preguntasUsadas.forEach((pregunta, index) => {
-            const respuestaUsuario = resultadoActual.respuestas[index];
+        const currentQuestions = paginatedQuestions[currentPageIndex];
+        const globalIndexOffset = currentPageIndex * QUESTIONS_PER_PAGE;
+        
+        // Para cada pregunta en la página actual
+        currentQuestions.forEach((pregunta, localIndex) => {
+            const globalIndex = globalIndexOffset + localIndex;
+            const respuestaUsuario = resultadoActual.respuestas[globalIndex];
             
-            // CORRECCIÓN: Usar las preguntas guardadas en el examen
             const esCorrecta = respuestaUsuario === pregunta.correcta;
-            const preguntaElement = crearElementoPregunta(pregunta, respuestaUsuario, esCorrecta, index);
+            const preguntaElement = crearElementoPregunta(pregunta, respuestaUsuario, esCorrecta, globalIndex + 1);
             questionsContainer.appendChild(preguntaElement);
         });
     }
     
-    // Función para crear elemento de pregunta (CORREGIDA)
-    function crearElementoPregunta(pregunta, respuestaUsuario, esCorrecta, index) {
+    // Función para crear elemento de pregunta
+    function crearElementoPregunta(pregunta, respuestaUsuario, esCorrecta, numeroPregunta) {
         const questionItem = document.createElement('div');
         questionItem.className = `question-item ${esCorrecta ? 'correcta' : 'incorrecta'}`;
         
@@ -124,7 +157,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         questionItem.innerHTML = `
             <div class="question-header">
-                <div class="question-text">${pregunta.texto}</div>
+                <div class="question-text">
+                    <strong>Pregunta ${numeroPregunta}:</strong> ${pregunta.texto}
+                </div>
                 <div class="question-status ${esCorrecta ? 'correcta' : 'incorrecta'}">
                     ${statusText}
                 </div>
@@ -160,6 +195,44 @@ document.addEventListener('DOMContentLoaded', function() {
         return questionItem;
     }
     
+    // Función para actualizar controles de paginación
+    function actualizarControlesPaginacion() {
+        // Actualizar números de página
+        currentPage.textContent = currentPageIndex + 1;
+        totalPages.textContent = totalPagesCount;
+        currentPageBottom.textContent = currentPageIndex + 1;
+        totalPagesBottom.textContent = totalPagesCount;
+        
+        // Actualizar estado de botones
+        const canGoPrev = currentPageIndex > 0;
+        const canGoNext = currentPageIndex < totalPagesCount - 1;
+        
+        prevPage.disabled = !canGoPrev;
+        nextPage.disabled = !canGoNext;
+        prevPageBottom.disabled = !canGoPrev;
+        nextPageBottom.disabled = !canGoNext;
+        
+        // Scroll suave al principio de las preguntas
+        questionsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    
+    // Función para cambiar de página
+    function cambiarPagina(direccion) {
+        const nuevaPagina = currentPageIndex + direccion;
+        
+        if (nuevaPagina >= 0 && nuevaPagina < totalPagesCount) {
+            currentPageIndex = nuevaPagina;
+            mostrarRevisionPreguntas();
+            actualizarControlesPaginacion();
+        }
+    }
+    
+    // Event listeners para paginación
+    prevPage.addEventListener('click', () => cambiarPagina(-1));
+    nextPage.addEventListener('click', () => cambiarPagina(1));
+    prevPageBottom.addEventListener('click', () => cambiarPagina(-1));
+    nextPageBottom.addEventListener('click', () => cambiarPagina(1));
+    
     // Función para guardar log simplificado
     function guardarLogSimplificado() {
         const log = {
@@ -189,7 +262,13 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log('Log guardado en historial simplificado:', log);
     }
     
-    // Event listeners (MODIFICADO para limpiar memoria)
+    // Función para obtener el último resultado
+    function obtenerUltimoResultado() {
+        const historial = JSON.parse(localStorage.getItem('examSimHistorial')) || [];
+        return historial.length > 0 ? historial[0] : null;
+    }
+    
+    // Event listeners principales
     btnVolverInicio.addEventListener('click', function() {
         // LIMPIAR COMPLETAMENTE LA MEMORIA
         localStorage.removeItem('examSimArchivoPersonalizado');
@@ -276,5 +355,5 @@ document.addEventListener('DOMContentLoaded', function() {
         document.head.appendChild(style);
     }
     
-    console.log('Página de resultados cargada correctamente');
+    console.log('Página de resultados con paginación cargada correctamente');
 });

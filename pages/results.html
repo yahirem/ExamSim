@@ -47,12 +47,55 @@
                 <!-- Detalle de preguntas -->
                 <div class="questions-review">
                     <h2>Revisión de Preguntas</h2>
+                    
+                    <!-- Controles de paginación -->
+                    <div class="pagination-controls" id="paginationControls">
+                        <button class="pagination-btn prev-btn" id="prevPage" disabled>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Anterior
+                        </button>
+                        
+                        <div class="page-indicator">
+                            Página <span id="currentPage">1</span> de <span id="totalPages">1</span>
+                        </div>
+                        
+                        <button class="pagination-btn next-btn" id="nextPage">
+                            Siguiente
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
                     <div class="questions-container" id="questionsContainer">
                         <!-- Las preguntas se cargan dinámicamente -->
                     </div>
+                    
+                    <!-- Controles de paginación inferiores -->
+                    <div class="pagination-controls bottom-controls" id="paginationControlsBottom">
+                        <button class="pagination-btn prev-btn" id="prevPageBottom" disabled>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Anterior
+                        </button>
+                        
+                        <div class="page-indicator">
+                            Página <span id="currentPageBottom">1</span> de <span id="totalPagesBottom">1</span>
+                        </div>
+                        
+                        <button class="pagination-btn next-btn" id="nextPageBottom">
+                            Siguiente
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
                 
-                <!-- Botones de acción - ACTUALIZADOS -->
+                <!-- Botones de acción -->
                 <div class="results-actions">
                     <button class="action-button btn-volver-inicio" id="btnVolverInicio">
                         <div class="button-icon">
