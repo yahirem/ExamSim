@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Event listeners
     btnVolverInicio.addEventListener('click', function() {
-        window.location.href = '/index.html';
+        window.location.href = '../index.html';
     });
     
     btnComenzarExamen.addEventListener('click', function() {

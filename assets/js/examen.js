@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 console.log('Usando archivo personalizado desde localStorage');
             } else {
                 // Cargar archivo por defecto
-                const response = await fetch('/assets/data/preguntas.txt');
+                const response = await fetch('../assets/data/preguntas.txt');
                 contenido = await response.text();
                 console.log('Usando archivo por defecto');
             }

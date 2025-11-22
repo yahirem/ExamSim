@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
         };
         localStorage.setItem('examSimConfig', JSON.stringify(configPorDefecto));
         
-        window.location.href = '/index.html';
+        window.location.href = '../index.html';
     });
     
     btnVerHistorial.addEventListener('click', function() {

@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Cancelar y volver al inicio
     btnCancelar.addEventListener('click', function() {
         if (confirm('¿Estás seguro de que quieres cancelar? Los cambios no guardados se perderán.')) {
-            window.location.href = '/index.html';
+            window.location.href = '../index.html';
         }
     });
     
