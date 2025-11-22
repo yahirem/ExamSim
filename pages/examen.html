@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen - ExamSim</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/examen.css">
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+</head>
+<body>
+    <div class="container">
+        <main class="main-content">
+            <div class="panel-blanco examen-panel">
+                <!-- Header del examen -->
+                <div class="examen-header">
+                    <div class="examen-info">
+                        <h1>Examen</h1>
+                        <div class="examen-stats">
+                            <span class="pregunta-actual" id="preguntaActual">1/200</span>
+                            <span class="tiempo-restante" id="tiempoRestante">60s</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                
+                <!-- Contenedor de la pregunta -->
+                <div class="pregunta-container" id="preguntaContainer">
+                    <div class="pregunta-texto" id="preguntaTexto">
+                        Cargando pregunta...
+                    </div>
+                    
+                    <!-- Opciones de respuesta -->
+                    <div class="opciones-container" id="opcionesContainer">
+                        <!-- Las opciones se cargan dinámicamente -->
+                    </div>
+                </div>
+                
+                <!-- Botones de navegación - MODIFICADO -->
+                <div class="examen-actions">
+                    <button class="btn-finalizar-ahora" id="btnFinalizarAhora" title="Finalizar Examen">
+                        <img src="/assets/img/exit.png" alt="Finalizar" class="btn-finalizar-icon">
+                    </button>
+                    <button class="btn-siguiente" id="btnSiguiente">
+                        <img src="/assets/img/comenzar.png" alt="Siguiente" class="btn-siguiente-icon">
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/examen.js"></script>
+</body>
+</html>

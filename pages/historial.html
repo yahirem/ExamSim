@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Exámenes - ExamSim</title>
+    <link rel="stylesheet" href="/assets/css/historial.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="header-title">Historial de Exámenes</h1>
+            <p class="header-subtitle">Revisa tus resultados anteriores</p>
+        </header>
+
+        <main class="main-content">
+            <div class="panel-container">
+                <div class="panel-header">
+                    <h2 class="panel-title">Últimos Exámenes</h2>
+                    <div class="panel-actions">
+                        <button id="btnLimpiarHistorial" class="btn-secondary">Limpiar Historial</button>
+                        <button id="btnVolverInicio" class="btn-primary">Volver al Inicio</button>
+                    </div>
+                </div>
+
+                <div class="panel-content">
+                    <div id="historialContainer" class="historial-list">
+                        <!-- Los logs se cargarán aquí dinámicamente -->
+                    </div>
+                    
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">📊</div>
+                        <h3 class="empty-title">No hay exámenes en el historial</h3>
+                        <p class="empty-description">Completa un examen para ver tus resultados aquí.</p>
+                        <button id="btnComenzarExamen" class="btn-primary">Comenzar Examen</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/historial.js"></script>
+</body>
+</html>

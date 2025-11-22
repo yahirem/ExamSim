@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de - ExamSim</title>
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .panel-blanco {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .titulo-principal {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .subtitulo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #000;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .subtitulo:first-of-type {
+            margin-top: 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #1d1d1f;
+        }
+
+        .codigo {
+            background: #f5f5f7;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+            margin: 15px 0;
+            border: 1px solid #e5e5e7;
+            overflow-x: auto;
+        }
+
+        .codigo-linea {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .codigo-comentario {
+            color: #86868b;
+        }
+
+        .codigo-resaltado {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .lista {
+            margin: 15px 0 15px 20px;
+        }
+
+        .lista li {
+            margin-bottom: 8px;
+        }
+
+        .imagen-final {
+            display: block;
+            max-width: 180px;
+            height: auto;
+            margin: 20px auto;
+            border-radius: 12px;
+        }
+
+        .agradecimiento {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .btn-ok {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 30px auto 0;
+            background: #000;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-ok:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #007AFF;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        @media (max-width: 600px) {
+            .panel-blanco {
+                padding: 25px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .subtitulo {
+                font-size: 1.3rem;
+            }
+            
+            .imagen-final {
+                max-width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="panel-blanco">
+            <h1 class="titulo-principal">Acerca de ExamSim</h1>
+            
+            <h2 class="subtitulo">¿Qué es ExamSim?</h2>
+            <p>ExamSim es una aplicación web diseñada para crear y realizar exámenes personalizados de manera eficiente. Permite configurar tiempos, métodos de evaluación y cargar preguntas personalizadas.</p>
+            
+            <h2 class="subtitulo">Características principales</h2>
+            <ul class="lista">
+                <li><strong>Temporizador por pregunta:</strong> Controla el tiempo para cada pregunta individualmente</li>
+                <li><strong>Mezcla de preguntas y opciones:</strong> Evita patrones predecibles en los exámenes</li>
+                <li><strong>Múltiples métodos de evaluación:</strong> Por porcentaje de aciertos o por número máximo de errores</li>
+                <li><strong>Preguntas personalizadas:</strong> Carga tus propias preguntas en formato .txt</li>
+                <li><strong>Historial detallado:</strong> Revisa tus resultados y progreso a lo largo del tiempo</li>
+            </ul>
+            
+            <h2 class="subtitulo">Formato de preguntas personalizadas</h2>
+            <p>Para crear tus propias preguntas, utiliza archivos de texto (.txt) con el siguiente formato:</p>
+            
+            <div class="codigo">
+                <span class="codigo-linea">Q150/What is the reported speech? "They asked, 'When are you leaving?'" -> They asked ___./</span>
+                <span class="codigo-linea">"when I was leaving"<span class="codigo-resaltado">=true</span>/</span>
+                <span class="codigo-linea">"when I am leaving"/</span>
+                <span class="codigo-linea">"when are you leaving"/</span>
+                <span class="codigo-linea">"when were you leaving"/</span>
+                <span class="codigo-linea">Notes = "B1: Estilo Indirecto (Preguntas sobre el Futuro). El tiempo verbal retrocede ('are leaving' -> 'was leaving') y el orden de las palabras es afirmativo."</span>
+            </div>
+            
+            <h3 class="subtitulo">Estructura detallada</h3>
+            <ul class="lista">
+                <li><strong>Número de pregunta:</strong> "Q150" - Identificador único (puede ser cualquier número)</li>
+                <li><strong>Texto de la pregunta:</strong> Todo después de "Q150/" hasta el siguiente "/"</li>
+                <li><strong>Opciones de respuesta:</strong> Cada opción separada por "/"</li>
+                <li><strong>Respuesta correcta:</strong> Marcada con <span class="codigo-resaltado">=true</span> al final de la opción</li>
+                <li><strong>Notas/retroalimentación:</strong> Comienza con "Notes = " y proporciona explicación adicional</li>
+            </ul>
+            
+            <div class="info-box">
+                <p><strong>Nota:</strong> Debes tener 4 opciones por pregunta. La respuesta correcta puede estar en cualquier posición.</p>
+            </div>
+            
+            <h2 class="subtitulo">Generación de preguntas con IA</h2>
+            <p>Para generar preguntas automáticamente usando IA, puedes utilizar el siguiente prompt: 
+                <br><strong>⚠️ Asegurate de que todo quede en el mismo renglón.</strong></p>
+            
+            <div class="codigo">
+                <span class="codigo-linea">Genera 20 preguntas de opción múltiple sobre [TEMA ESPECÍFICO] con el siguiente formato:</span>
+                <span class="codigo-linea"></span>
+                <span class="codigo-linea">Q[NÚMERO]/[PREGUNTA]/</span>
+                <span class="codigo-linea">"[OPCIÓN 1]"=true/</span>
+                <span class="codigo-linea">"[OPCIÓN 2]"/</span>
+                <span class="codigo-linea">"[OPCIÓN 3]"/</span>
+                <span class="codigo-linea">"[OPCIÓN 4]"/</span>
+                <span class="codigo-linea">Notes = "[EXPLICACIÓN DETALLADA]"</span>
+                <span class="codigo-linea"></span>
+                <span class="codigo-linea">Requisitos:</span>
+                <span class="codigo-linea">- Las preguntas deben ser claras y concisas</span>
+                <span class="codigo-linea">- Solo una opción correcta marcada con =true</span>
+                <span class="codigo-linea">- Las notas deben explicar por qué la respuesta es correcta</span>
+                <span class="codigo-linea">- Cubrir diferentes aspectos del tema</span>
+                <span class="codigo-linea">- Dificultad variada (fácil, media, difícil)</span>
+            </div>
+            
+            <h2 class="subtitulo">Configuración del examen</h2>
+            <p>En la página de configuración puedes personalizar:</p>
+            <ul class="lista">
+                <li><strong>Tiempo por pregunta:</strong> Entre 3 y 300 segundos</li>
+                <li><strong>Mezcla:</strong> Activar/desactivar mezcla de preguntas y opciones</li>
+                <li><strong>Método de evaluación:</strong> 
+                    <ul>
+                        <li><strong>Por promedio:</strong> Aprobado si alcanzas el porcentaje mínimo establecido</li>
+                        <li><strong>Por errores:</strong> Aprobado si no superas el número máximo de errores permitido</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <img src="/assets/img/tsukasa-dance.gif" alt="ExamSim en acción" class="imagen-final">
+            
+            <div class="agradecimiento">
+                <p>ExamSim está desarrollado por</p>
+                <p><strong>@yahirem</strong></p>
+            </div>
+            
+            <a href="/index.html" class="btn-ok">OK</a>
+        </div>
+    </div>
+</body>
+</html>

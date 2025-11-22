@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración - ExamSim</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/configuracion.css">
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+    <style>
+        .advertencias {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .advertencia {
+            margin-bottom: 10px;
+            color: #856404;
+        }
+        
+        .advertencia:last-child {
+            margin-bottom: 0;
+        }
+        
+        .advertencia strong {
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <main class="main-content">
+            <div class="panel-blanco config-panel">
+                <!-- Encabezado -->
+                <div class="config-header">
+                    <h1>Configuración</h1>
+                </div>
+                
+                <!-- Opciones de configuración -->
+                <div class="config-options">
+                    <!-- Tiempo por pregunta -->
+                    <div class="config-row">
+                        <label for="tiempoPregunta" class="config-label">Tiempo por pregunta</label>
+                        <div class="config-control">
+                            <input type="number" id="tiempoPregunta" class="config-input" min="5" max="300" value="15">
+                            <span class="config-unit">segundos</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Mezclar preguntas -->
+                    <div class="config-row">
+                        <label for="mezclarPreguntas" class="config-label">Mezclar preguntas</label>
+                        <div class="config-control">
+                            <label class="switch">
+                                <input type="checkbox" id="mezclarPreguntas" unchecked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Mezclar opciones -->
+                    <div class="config-row">
+                        <label for="mezclarOpciones" class="config-label">Mezclar opciones</label>
+                        <div class="config-control">
+                            <label class="switch">
+                                <input type="checkbox" id="mezclarOpciones" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Método de evaluación -->
+                    <div class="config-section">
+                        <label class="config-section-label">Método de evaluación</label>
+                        
+                        <!-- Opción: Por promedio -->
+                        <div class="config-row">
+                            <div class="config-label-container">
+                                <label class="config-label">
+                                    <input type="radio" name="metodoEvaluacion" id="metodoPromedio" value="promedio" checked>
+                                    Por promedio
+                                    <div class="info-tooltip">
+                                        <span class="info-icon">i</span>
+                                        <div class="tooltip-text">
+                                            Aprobado si el porcentaje de respuestas correctas es mayor o igual al establecido
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="config-control">
+                                <input type="number" id="porcentajeAprobacion" class="config-input" min="50" max="100" value="90">
+                                <span class="config-unit">% mínimo</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Opción: Por errores -->
+                        <div class="config-row">
+                            <div class="config-label-container">
+                                <label class="config-label">
+                                    <input type="radio" name="metodoEvaluacion" id="metodoErrores" value="errores">
+                                    Por errores
+                                    <div class="info-tooltip">
+                                        <span class="info-icon">i</span>
+                                        <div class="tooltip-text">
+                                            Aprobado si el número de errores es menor o igual al máximo permitido
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="config-control">
+                                <input type="number" id="maximoErrores" class="config-input" min="0" max="50" value="5" disabled>
+                                <span class="config-unit">máximo</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Límite de memoria -->
+                    <div class="config-row">
+                        <div class="config-label-container">
+                            <label class="config-label">Límite de memoria</label>
+                            <div class="info-tooltip">
+                                <span class="info-icon">i</span>
+                                <div class="tooltip-text">
+                                    Cantidad de memoria que utilizará la página para guardar las respuestas durante la sesión
+                                </div>
+                            </div>
+                        </div>
+                        <div class="config-control">
+                            <span class="config-value" id="limiteMemoriaValue">3 MB</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Cargar preguntas personalizadas -->
+                    <div class="config-section">
+                        <label class="config-section-label">Cargar preguntas personalizadas</label>
+                        <div class="file-upload-container">
+                            <input type="file" id="preguntasPersonalizadas" class="file-input" accept=".txt" hidden>
+                            <button type="button" class="file-select-btn" id="fileSelectBtn">
+                                <span>Seleccionar archivo</span>
+                            </button>
+                            <span class="file-name" id="fileName">Ningún archivo seleccionado</span>
+                        </div>
+                        <p class="file-hint">Solo se permiten archivos .txt</p>
+                    </div>
+                </div>
+                
+                <!-- Advertencias -->
+                <div class="advertencias">
+                    <div class="advertencia">
+                        <strong>Nota sobre las preguntas predeterminadas:</strong> Las preguntas incluidas por defecto fueron generadas por IA como ejemplo y revisadas por un humano. Si bien es poco probable, podrían contener errores ocasionales.
+                    </div>
+                    <div class="advertencia">
+                        <strong>Nota sobre las respuestas predeterminadas:</strong> Por defecto, cuando las opciones no están mezcladas, la respuesta correcta de las preguntas predeterminadas siempre será la opción "A".
+                    </div>
+                </div>
+                
+                <!-- Botones de acción -->
+                <div class="config-actions">
+                    <button class="btn-cancelar" id="btnCancelar">Regresar</button>
+                    <button class="btn-guardar-comenzar" id="btnGuardarComenzar">
+                        <span>Guardar y comenzar</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/configuracion.js"></script>
+</body>
+</html>

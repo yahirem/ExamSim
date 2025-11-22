@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - ExamSim</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/results.css">
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+</head>
+<body>
+    <div class="container">
+        <main class="main-content">
+            <div class="panel-blanco results-panel">
+                <!-- Header de resultados -->
+                <div class="results-header">
+                    <h1>Resultados del Examen</h1>
+                    <div class="results-summary">
+                        <div class="score-circle">
+                            <div class="score-percent" id="scorePercent">0%</div>
+                            <div class="score-label">Puntuación</div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value" id="totalPreguntas">0</div>
+                                <div class="stat-label">Total Preguntas</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value correct" id="correctas">0</div>
+                                <div class="stat-label">Correctas</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value incorrect" id="incorrectas">0</div>
+                                <div class="stat-label">Incorrectas</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="tiempoPromedio">0s</div>
+                                <div class="stat-label">Tiempo/Pregunta</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-status" id="resultStatus">
+                        <span class="status-badge aprobado">Aprobado</span>
+                    </div>
+                </div>
+                
+                <!-- Detalle de preguntas -->
+                <div class="questions-review">
+                    <h2>Revisión de Preguntas</h2>
+                    <div class="questions-container" id="questionsContainer">
+                        <!-- Las preguntas se cargan dinámicamente -->
+                    </div>
+                </div>
+                
+                <!-- Botones de acción - ACTUALIZADOS -->
+                <div class="results-actions">
+                    <button class="action-button btn-volver-inicio" id="btnVolverInicio">
+                        <div class="button-icon">
+                            <img src="/assets/img/inicio.png" alt="Inicio">
+                        </div>
+                        <span class="button-label">Inicio</span>
+                    </button>
+                    <button class="action-button btn-ver-historial" id="btnVerHistorial">
+                        <div class="button-icon">
+                            <img src="/assets/img/reciente.png" alt="Historial">
+                        </div>
+                        <span class="button-label">Historial</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/assets/js/results.js"></script>
+</body>
+</html>

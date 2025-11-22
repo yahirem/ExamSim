@@ -1,0 +1,392 @@
+/* Estilos específicos para la página de examen */
+
+.examen-panel {
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Header del examen */
+.examen-header {
+    margin-bottom: 30px;
+    animation: slideUpFade 0.8s ease-out 0.1s both;
+}
+
+.examen-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.examen-info h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.examen-stats {
+    display: flex;
+    gap: 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #666;
+}
+
+.pregunta-actual {
+    background: #f0f0f0;
+    padding: 5px 12px;
+    border-radius: 15px;
+}
+
+.tiempo-restante {
+    background: #10B981;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-weight: 600;
+}
+
+.tiempo-restante.urgente {
+    background: #FF3B30;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* Barra de progreso */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #f0f0f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #000;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+/* Contenedor de pregunta */
+.pregunta-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    animation: slideUpFade 0.8s ease-out 0.2s both;
+}
+
+.pregunta-texto {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #000;
+    line-height: 1.5;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    border-left: 4px solid #000;
+}
+
+/* Opciones de respuesta */
+.opciones-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.opcion-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.opcion-item:hover {
+    border-color: #000;
+    transform: translateY(-2px);
+}
+
+.opcion-item.seleccionada {
+    border-color: #000;
+    background: #f8f9fa;
+}
+
+.opcion-radio {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.opcion-item.seleccionada .opcion-radio {
+    border-color: #000;
+}
+
+.opcion-radio::after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.opcion-item.seleccionada .opcion-radio::after {
+    opacity: 1;
+}
+
+.opcion-texto {
+    flex: 1;
+    font-size: 1rem;
+    color: #000;
+    line-height: 1.4;
+}
+
+/* Estilos para opciones desactivadas */
+.opcion-item.desactivada {
+    pointer-events: none;
+    opacity: 0.5;
+    background: #f8f9fa !important;
+}
+
+/* Notas/Retroalimentación (mantenido por si acaso) */
+.notas-container {
+    background: #f0f8ff;
+    border: 1px solid #007AFF;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 10px;
+    display: none; /* Oculto por defecto */
+}
+
+.notas-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #007AFF;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.notas-texto {
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Modal de tiempo agotado (mantenido pero oculto) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none; /* Oculto por defecto */
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    max-width: 300px;
+    width: 90%;
+    animation: slideUpFade 0.3s ease;
+}
+
+.modal-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+/* Cuenta regresiva en modal */
+.cuenta-regresiva {
+    font-size: 0.9rem;
+    color: #FF3B30;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .examen-info {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .examen-stats {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .pregunta-texto {
+        font-size: 1.1rem;
+        padding: 15px;
+    }
+    
+    .opcion-item {
+        padding: 15px;
+    }
+    
+    .examen-actions {
+        justify-content: center;
+    }
+    
+    .btn-siguiente {
+        width: 100%;
+    }
+}
+
+@media (max-width: 350px) {
+    .examen-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .pregunta-texto {
+        font-size: 1rem;
+        padding: 12px;
+    }
+    
+    .opcion-item {
+        padding: 12px;
+    }
+    
+    .opcion-texto {
+        font-size: 0.9rem;
+    }
+}
+
+/* Efecto de aparición suave para toda la página */
+body {
+    animation: bodyFadeIn 0.5s ease-out;
+}
+
+@keyframes bodyFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Animación de desvanecimiento de abajo hacia arriba */
+@keyframes slideUpFade {
+    0% {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+/* Botones redondos - Negro minimalista */
+.btn-finalizar-ahora,
+.btn-siguiente {
+    background: #000;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.btn-finalizar-ahora:hover,
+.btn-siguiente:hover:not(:disabled) {
+    background: #333;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-finalizar-ahora:active,
+.btn-siguiente:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.btn-siguiente:disabled {
+    background: #e0e0e0;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-finalizar-icon,
+.btn-siguiente-icon {
+    width: 24px;
+    height: 24px;
+    /* Los iconos mantienen su color original */
+}
+
+/* Botones de acción - MODIFICADO */
+.examen-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    animation: slideUpFade 0.8s ease-out 0.3s both;
+}
+
+/* Responsive para los botones */
+@media (max-width: 480px) {
+    .btn-finalizar-ahora,
+    .btn-siguiente {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .btn-finalizar-icon,
+    .btn-siguiente-icon {
+        width: 20px;
+        height: 20px;
+    }
+}
