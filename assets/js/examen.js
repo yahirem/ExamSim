@@ -253,7 +253,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Configurar botón siguiente (siempre activo)
         btnSiguiente.disabled = false;
-        btnSiguiente.innerHTML = '<img src="/assets/img/comenzar.png" alt="Siguiente" class="btn-siguiente-icon">';
+        btnSiguiente.innerHTML = '<img src="../assets/img/comenzar.png" alt="Siguiente" class="btn-siguiente-icon">';
 
         // Iniciar temporizador
         iniciarTemporizador();
